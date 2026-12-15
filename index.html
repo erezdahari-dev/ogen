@@ -35,7 +35,7 @@ nav button{flex:1;max-width:130px;background:none;color:var(--ink);border-radius
 <section id="home">
 <div id="sky"><h1>עוגן</h1><p>התקף חרדה מגיע כמו גל: עולה, מגיע לשיא ויורד.</p><button id="sun" data-go="attack">יש לי התקף עכשיו</button></div>
 <div id="water"><svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q25 0 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12V22H0Z"/></svg>
-<div><h3>רגוע עכשיו? זה הזמן להתאמן</h3><div class="row"><button data-go="breath">נשימה, 3 דקות</button><button data-go="pmr">הרפיית שרירים</button></div></div></div>
+<div><h3>רגוע עכשיו? זה הזמן להתאמן</h3><div class="row"><button data-go="breath">נשימה, 3 דקות</button><button data-go="practice">כל התרגולים</button></div></div></div>
 </section>
 <section id="v" hidden></section>
 </main>
@@ -58,7 +58,7 @@ nav button{flex:1;max-width:130px;background:none;color:var(--ink);border-radius
 <script>{
 const $=s=>document.querySelector(s),V=$('#v'),KEY='ogen-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const base={log:[],thoughts:[],phrases:['זה גל. הוא עולה, והוא גם יורד.','הרגשתי את זה בעבר, וזה עבר.','אני לא חייב להילחם בזה. אני יכול לתת לזה לעבור.'],contact:{name:'',phone:''}};
+const base={log:[],thoughts:[],phrases:['זה גל. הוא עולה, והוא גם יורד.','הרגשתי את זה בעבר, וזה עבר.','אני לא חייב להילחם בזה. אני יכול לתת לזה לעבור.'],contact:{name:'',phone:''},exp:[],cycle:{},safety:[],ladder:[],body:[],bodyOK:0,move:{goal:3,log:[]}};
 let S=structuredClone(base),saved=true;
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S={...S,...r}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false;toast('השמירה במכשיר לא זמינה. העתק גיבוי לפני שתסגור.')}};
@@ -131,15 +131,67 @@ function thought(){const q=[['a','המחשבה המפחידה','למשל: אני
 function mine(){V.innerHTML=`<h2>שלי</h2><form id="f"><label>המשפטים שלי, אחד בכל שורה<textarea id="ph" rows="6">${esc(S.phrases.join('\n'))}</textarea></label><label>אדם קרוב<input id="cn" placeholder="שם" value="${esc(S.contact.name)}"></label><label>טלפון<input id="cp" type="tel" dir="ltr" value="${esc(S.contact.phone)}"></label><button class="sun">שמירה</button></form><div class="foot"><h3>למי פונים</h3>${calls()}</div><div class="foot"><h3>גיבוי</h3><p>הרישומים נשמרים רק במכשיר הזה. הסרת האפליקציה או ניקוי נתוני הדפדפן עלולים למחוק אותם.</p><button class="alt" id="cpy">העתקת גיבוי</button><br><br><label>שחזור: הדבק כאן גיבוי<textarea id="imp" rows="3" dir="ltr"></textarea></label><button class="alt" id="res">שחזור</button></div>`;
  $('#f').onsubmit=e=>{e.preventDefault();S.phrases=$('#ph').value.split('\n').map(x=>x.trim()).filter(Boolean);S.contact={name:$('#cn').value.trim(),phone:$('#cp').value.trim()};save();mine();if(saved)toast('נשמר')};
  $('#cpy').onclick=async()=>{const j=JSON.stringify(S);try{await navigator.clipboard.writeText(j);toast('הגיבוי הועתק. הדבק אותו במקום פרטי.')}catch(e){$('#imp').value=j;$('#imp').select();toast('סמן והעתק מהתיבה')}};
- $('#res').onclick=()=>{try{const r=JSON.parse($('#imp').value);if(!Array.isArray(r.log)||!Array.isArray(r.thoughts)||!Array.isArray(r.phrases)||!r.contact||r.log.some(l=>!Array.isArray(l.help)))throw 0;const o=S;S={log:r.log,thoughts:r.thoughts,phrases:r.phrases.map(String),contact:{name:String(r.contact.name||''),phone:String(r.contact.phone||'')}};save();mine();toast('שוחזר',()=>{S=o;save();if(view=='mine')mine()})}catch(e){toast('הטקסט אינו גיבוי תקין')}}}
+ $('#res').onclick=()=>{try{const r=JSON.parse($('#imp').value);if(!Array.isArray(r.log)||!Array.isArray(r.thoughts)||!Array.isArray(r.phrases)||!r.contact||r.log.some(l=>!Array.isArray(l.help)))throw 0;const o=S,A=x=>Array.isArray(x)?x:[];S={...structuredClone(base),exp:A(r.exp),safety:A(r.safety),ladder:A(r.ladder).map(x=>({...x,reps:A(x.reps)})),body:A(r.body),bodyOK:+r.bodyOK||0,cycle:{...r.cycle},move:{goal:+r.move?.goal||3,log:A(r.move?.log)},log:r.log,thoughts:r.thoughts,phrases:r.phrases.map(String),contact:{name:String(r.contact.name||''),phone:String(r.contact.phone||'')}};save();mine();toast('שוחזר',()=>{S=o;save();if(view=='mine')mine()})}catch(e){toast('הטקסט אינו גיבוי תקין')}}}
 
-const R={attack,log,pmr,thought,mine,
+/* ---- CBT tools ---- */
+const $v=id=>$('#'+id).value.trim(),num=x=>Number(x)||0;
+const range=(id,l,v,max=10)=>`<label>${l}: <output id="${id}o">${v}</output><input id="${id}" type="range" min="0" max="${max}" ${max>10?'step="5"':''} value="${v}"></label>`;
+const ranges=()=>V.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>$('#'+r.id+'o').value=r.value);
+const area=(id,l,p='',v='',req)=>`<label>${l}<textarea id="${id}" rows="2" placeholder="${p}" ${req?'required':''}>${esc(v)}</textarea></label>`;
+const submit=f=>{$('#f').onsubmit=e=>{e.preventDefault();f()}};
+const keep=(k)=>{save();go(k);if(saved)toast('נשמר')};
+const del=(key,k)=>V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const o=S[key];S[key]=o.filter(x=>x.id!=b.dataset.d);save();go(k);toast('נמחק',()=>{S[key]=o;save();if(view==k)go(k)})});
+const delb=x=>`<button class="txt" data-d="${num(x.id)}">מחיקה</button>`;
+const OUT=['לא קרה','קרה חלקית','קרה'];
+
+function exp(){const done=S.exp.filter(x=>x.out!=null),no=done.filter(x=>x.out==0).length;
+ V.innerHTML=`<h2>ניסוי: מה באמת יקרה?</h2><p>כותבים מראש ממה חוששים, עושים את הדבר, ובודקים את התחזית מול המציאות.</p>${done.length?`<div class="item center"><div class="num">${no} מתוך ${done.length}</div><p>תחזיות מפחידות שלא קרו</p></div>`:''}<p><button id="add">ניסוי חדש</button></p>${S.exp.map(x=>`<div class="item"><h3>${esc(x.plan)}</h3><p>חששתי: ${esc(x.fear)} (${num(x.pct)}%)</p>${x.out!=null?`<p><b>${OUT[num(x.out)]||''}</b>${x.what?'. '+esc(x.what):''}</p>${x.learn?`<p>למדתי: ${esc(x.learn)}</p>`:''}`:`<button class="sun" data-r="${num(x.id)}">עשיתי, מה קרה?</button>`}${delb(x)}</div>`).join('')}`;
+ del('exp','exp');
+ $('#add').onclick=()=>{V.innerHTML=`<h2>ניסוי חדש</h2><form id="f">${area('a','מה אעשה','למשל: אעמוד בתור בסופר עד הסוף','',1)}${area('b','מה אני חושש שיקרה','למשל: אתעלף','',1)}${range('c','עד כמה אני מאמין בזה, באחוזים',60,100)}<div class="row"><button class="sun">שמירה</button><button type="button" class="alt" data-go="exp">ביטול</button></div></form>`;ranges();submit(()=>{S.exp.unshift({id:Date.now(),plan:$v('a'),fear:$v('b'),pct:+$v('c'),out:null});keep('exp')})};
+ V.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=S.exp.find(y=>y.id==b.dataset.r);let out=0;V.innerHTML=`<h2>מה קרה?</h2><p>חששתי: ${esc(x.fear)}</p><div class="row" style="margin-bottom:18px">${OUT.map((o,i)=>`<button class="alt" data-o="${i}" aria-pressed="${i==0}">${o}</button>`).join('')}</div><form id="f">${area('a','מה קרה בפועל')}${area('b','מה למדתי','למשל: הפחד עלה, ואז ירד לבד')}<div class="row"><button class="sun">שמירה</button><button type="button" class="alt" data-go="exp">ביטול</button></div></form>`;
+  V.querySelectorAll('[data-o]').forEach(q=>q.onclick=()=>{out=+q.dataset.o;V.querySelectorAll('[data-o]').forEach(z=>z.setAttribute('aria-pressed',z==q))});submit(()=>{x.out=out;x.what=$v('a');x.learn=$v('b');keep('exp')})})}
+
+const CY=[['a','תחושה בגוף','למשל: דופק מהיר'],['b','הפירוש המפחיד','למשל: משהו לא בסדר בלב'],['c','הפחד ומה שהוא עושה לגוף','למשל: בהלה, נשימה מהירה, עוד דופק'],['d','מה אני עושה כדי להרגיש בטוח','למשל: בודק דופק, יוצא מהמקום'],['e','פירוש אחר לאותה תחושה','למשל: הגוף דרוך. זה לא נעים, וזה עובר']];
+function cycle(edit){const c=S.cycle,has=CY.some(([k])=>c[k]);
+ if(!has||edit===true){V.innerHTML=`<h2>מעגל הפאניקה שלי</h2><p>חשוב על התקף אחד אחרון, ומלא לפי הסדר.</p><form id="f">${CY.map(([k,l,p])=>area('q'+k,l,p,c[k])).join('')}<button class="sun">שמירה</button></form>`;submit(()=>{CY.forEach(([k])=>c[k]=$v('q'+k));keep('cycle')});return}
+ V.innerHTML=`<h2>מעגל הפאניקה שלי</h2>${CY.slice(0,4).map(([k,l])=>`<div class="item"><h3>${l}</h3><p>${esc(c[k])||'עוד לא מולא'}</p></div><p class="center big" aria-hidden="true" style="margin:0 0 12px">↓</p>`).join('')}<p class="center">וחוזרים להתחלה, חזק יותר.</p><div class="item" style="background:var(--sun);color:var(--sunink)"><h3>כאן המעגל נשבר</h3><p>${esc(c.e)||'איזה פירוש אחר יש לתחושה?'}</p></div><button class="alt" id="ed">עריכה</button>`;$('#ed').onclick=()=>cycle(true)}
+
+const SB=['לבדוק דופק שוב ושוב','לשבת רק ליד היציאה','לצאת רק עם מלווה','לברוח מהמקום מיד','לחפש תסמינים באינטרנט','להימנע ממאמץ'];
+function safety(){const left=SB.filter(s=>!S.safety.some(x=>x.b==s));
+ V.innerHTML=`<h2>התנהגויות ביטחון</h2><p>דברים שמרגיעים לרגע, ומשאירים את התחושה שבלעדיהם היה קורה אסון. בוחרים אחת קלה, ומוותרים עליה קצת בכל פעם.</p><p class="item">תרופות שנרשמו לך ובדיקות שרופא ביקש הן לא התנהגות ביטחון. לא משנים אותן בלי הרופא.</p>${S.safety.map(x=>`<div class="item"><h3>${esc(x.b)}</h3><p>ויתרתי עליה ${num(x.n)} פעמים</p><button class="sun" data-n="${num(x.id)}">ויתרתי הפעם</button>${delb(x)}</div>`).join('')}<h3>להוסיף</h3>${left.length?`<div class="row" style="margin-bottom:16px">${left.map(s=>`<button class="alt" data-s="${s}">${s}</button>`).join('')}</div>`:''}<form id="f"><label>משהו אחר<input id="a" required></label><button>הוספה</button></form>`;
+ const add=b=>{S.safety.push({id:Date.now(),b,n:0});save();go('safety')};
+ V.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>add(b.dataset.s));submit(()=>add($v('a')));del('safety','safety');
+ V.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const x=S.safety.find(y=>y.id==b.dataset.n);x.n=num(x.n)+1;save();safety();toast('נרשם',()=>{x.n--;save();if(view=='safety')safety()})})}
+
+function ladder(){const L=[...S.ladder].sort((a,b)=>a.sud-b.sud);
+ V.innerHTML=`<h2>סולם החשיפה</h2><p>מתחילים בצעד הקל, חוזרים עליו כמה פעמים ונשארים עד שמשהו בפחד משתנה. אחר כך עולים. עדיף לבנות את הסולם עם מטפל CBT.</p>${L.map(x=>`<div class="item"><h3>${esc(x.step)}</h3><p>פחד צפוי: ${num(x.sud)} מתוך 10</p>${x.reps.length?`<p>בפועל, לפי הסדר: ${x.reps.map(num).join(', ')}</p>`:''}<button class="sun" data-p="${num(x.id)}">עשיתי</button>${delb(x)}</div>`).join('')}<h3>צעד חדש</h3><form id="f">${area('a','מה הצעד','למשל: תחנה אחת באוטובוס','',1)}${range('b','פחד צפוי',3)}<button>הוספה</button></form>`;
+ ranges();submit(()=>{S.ladder.push({id:Date.now(),step:$v('a'),sud:+$v('b'),reps:[]});keep('ladder')});del('ladder','ladder');
+ V.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=S.ladder.find(y=>y.id==b.dataset.p);V.innerHTML=`<h2>${esc(x.step)}</h2><form id="f">${range('a','כמה חזק היה הפחד בשיא',num(x.sud))}<div class="row"><button class="sun">שמירה</button><button type="button" class="alt" data-go="ladder">ביטול</button></div></form>`;ranges();submit(()=>{x.reps.push(+$v('a'));keep('ladder')})})}
+
+const BX=[['צעידה מהירה במקום','דופק מהיר וחום',60,'נעליים יציבות ומקום פנוי. קצב שמעלה דופק, לא מאמץ מרבי.'],['סיבוב איטי במקום','סחרחורת קלה',20,'ליד קיר או כיסא יציב, רחוק ממדרגות ומחפצים חדים. בסוף מתיישבים.'],['כיווץ כל הגוף','מתח ורעד',30,'כיווץ בינוני, וממשיכים לנשום.'],['נשימה דרך קשית','תחושת קוצר נשימה',30,'קשית רגילה, האף נשאר חופשי. אפשר להוציא אותה בכל רגע.']];
+const MED=['בעיית לב, או כאבים בחזה שלא נבדקו','אסתמה או מחלת ריאות','אפילפסיה, פרכוסים או עילפונות','לחץ דם נמוך, או גבוה שאינו מאוזן','בעיית צוואר, גב או שיווי משקל','היריון, או ניתוח או פציעה לאחרונה'];
+function body(){
+ if(!S.bodyOK){V.innerHTML=`<h2>חשיפה לתחושות הגוף</h2><p>מעוררים בכוונה תחושה לא נעימה, במינון קטן, כדי ללמוד שאפשר לשאת אותה. זה הרכיב הבולט ב-CBT לפאניקה, ועדיף להתחיל אותו עם מטפל.</p><div class="item"><h3>לא מתחילים לבד אם יש</h3><ul>${MED.map(m=>`<li>${m}</li>`).join('')}</ul><p>גם אם אתה לא בטוח, קודם רופא.</p></div><button class="sun" id="ok" style="width:100%;margin-bottom:12px">דיברתי עם רופא או מטפל, ואין לי אף אחד מאלה</button><button class="alt" data-go="practice" style="width:100%">עוד לא, חזרה לתרגולים</button>`;$('#ok').onclick=()=>{S.bodyOK=Date.now();save();body()};return}
+ V.innerHTML=`<h2>חשיפה לתחושות הגוף</h2><p>ברגע רגוע, לא בזמן התקף. תרגיל אחד ביום מספיק להתחלה.</p>${BX.map((x,i)=>`<button class="alt pick" data-i="${i}">${x[0]}<span>${x[1]}, ${x[2]} שניות</span></button>`).join('')}<button class="txt" id="no">משהו השתנה במצב הבריאותי שלי</button>${S.body.length?`<h3 style="margin-top:20px">מה ראיתי עד עכשיו</h3>${S.body.map(x=>`<div class="item"><h3>${esc(x.n)}</h3><p>${when(num(x.id))}. פחד צפוי ${num(x.p)}, בפועל ${num(x.a)}</p>${x.w?`<p>${esc(x.w)}</p>`:''}${delb(x)}</div>`).join('')}`:''}`;
+ del('body','body');$('#no').onclick=()=>{S.bodyOK=0;save();body()};
+ V.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=BX[b.dataset.i];V.innerHTML=`<h2>${x[0]}</h2><p>${x[3]}</p><p class="item">עוצרים מיד אם יש כאב, לחץ בחזה, תחושת עילפון או קושי אמיתי לנשום. אם זה לא חולף, מתקשרים ל-<a href="tel:101">101</a>.</p><form id="f">${range('a','כמה פחד אני צופה',5)}<button class="sun">להתחיל, ${x[2]} שניות</button></form>`;ranges();
+  submit(()=>{const p=+$v('a');let t=x[2];V.innerHTML=`<div class="center"><h2>${x[0]}</h2><div class="num" id="n">${t}</div><p>שים לב לתחושה, בלי להילחם בה.</p><button class="alt" id="end">לעצור</button></div>`;
+   const fin=()=>{stop();V.innerHTML=`<h2>ועכשיו רק לשים לב</h2><p>שב רגע. אין צורך להרגיע את התחושה, תן לה לרדת לבד.</p><form id="f">${range('a','כמה פחד היה בפועל',p)}${area('b','מה קרה לתחושה','למשל: הדופק ירד אחרי דקה')}<div class="row"><button class="sun">שמירה</button><button type="button" class="alt" data-go="body">בלי לשמור</button></div></form>`;ranges();submit(()=>{S.body.unshift({id:Date.now(),n:x[0],p,a:+$v('a'),w:$v('b')});keep('body')})};
+   $('#end').onclick=fin;every(()=>{if(--t<=0)fin();else $('#n').textContent=t},1000)})})}
+
+function move(){const s=new Date();s.setHours(0,0,0,0);s.setDate(s.getDate()-s.getDay());const M=S.move,w=M.log.filter(x=>x.id>=s.getTime()),g=num(M.goal);
+ V.innerHTML=`<h2>תנועה השבוע</h2><p>הליכה, ריצה, שחייה, כל מה שמעלה דופק ונעים לך. זו גם הזדמנות להתרגל לדופק מהיר שאינו סכנה. אם לא התאמנת הרבה זמן או שיש בעיה רפואית, מתחילים אחרי שיחה עם רופא.</p><div class="item center"><div class="num">${w.length} מתוך ${g}</div><p>פעמים השבוע. שבוע חדש מתחיל ביום ראשון, בלי רצפים ובלי חובות.</p></div><form id="f"><label>מה עשית<input id="a" placeholder="למשל: הליכה, 20 דקות" required></label><button class="sun">זזתי</button></form><br>${range('g','יעד שבועי',g,7)}${w.map(x=>`<div class="item"><p>${when(x.id)}: ${esc(x.w)}</p>${delb(x)}</div>`).join('')}`;
+ ranges();$('#g').onchange=e=>{M.goal=Math.max(1,+e.target.value);save();move()};submit(()=>{M.log.unshift({id:Date.now(),w:$v('a')});keep('move')});
+ V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const o=M.log;M.log=o.filter(x=>x.id!=b.dataset.d);save();move();toast('נמחק',()=>{M.log=o;save();if(view=='move')move()})})}
+
+const R={attack,log,pmr,thought,mine,exp,cycle:()=>cycle(),safety,ladder,body,move,
  done:()=>form(fresh(start||Date.now()),true,true),
  breath(){V.innerHTML='<h2>נשימה</h2><div id="a"></div>';breathe($('#a'),180)},
  ground(){V.innerHTML='<h2>קרקוע</h2><div id="a"></div>';ground($('#a'))},
  games(){V.innerHTML='<h2>הסחות</h2><p>לעבור את השיא, בלי ניקוד ובלי לחץ. כשהגל נחלש, אפשר להניח אותן ולהמשיך במה שעשית.</p><div id="a"></div>';games($('#a'))},
- practice(){V.innerHTML='<h2>תרגול</h2><p>כמה דקות ביום רגוע עושות את הכלים מוכרים יותר ברגע האמת.</p>'+[['breath','נשימה','3 דקות, נשיפה ארוכה מהשאיפה'],['pmr','הרפיית שרירים','כשתי דקות, מהידיים ועד הרגליים'],['ground','קרקוע 5-4-3-2-1','לחזור לחדר דרך החושים'],['thought','בדיקת מחשבה','לבחון מחשבה מפחידה ולנסח אותה מחדש']].map(([k,a,b])=>`<button class="alt pick" data-go="${k}">${a}<span>${b}</span></button>`).join('')}};
-const parent={breath:'practice',pmr:'practice',ground:'practice',thought:'practice',attack:'home',done:'home'};
+ practice(){const g=(t,p,a)=>`<h3 style="margin-top:22px">${t}</h3><p>${p}</p>`+a.map(([k,a,b])=>`<button class="alt pick" data-go="${k}">${a}<span>${b}</span></button>`).join('');
+ V.innerHTML='<h2>תרגול</h2>'+g('להתחיל כאן','כלי CBT שלומדים מהם איך הפאניקה עובדת אצלך.',[['cycle','מעגל הפאניקה שלי','מה מדליק את מה, ואיפה זה נשבר'],['exp','ניסוי: מה באמת יקרה?','תחזית מול מציאות'],['thought','בדיקת מחשבה','לבחון מחשבה מפחידה ולנסח אותה מחדש'],['safety','התנהגויות ביטחון','לזהות ולהרפות בהדרגה']])+g('צעד קדימה','חשיפה הדרגתית. עדיף עם ליווי של מטפל.',[['ladder','סולם החשיפה','לחזור למקומות שנמנעים מהם'],['body','חשיפה לתחושות הגוף','נפתח אחרי בדיקת בטיחות']])+g('שגרה','כלים פשוטים לימים רגילים.',[['move','תנועה השבוע','יעד קטן, בלי רצפים'],['breath','נשימה','3 דקות, נשיפה ארוכה מהשאיפה'],['ground','קרקוע 5-4-3-2-1','לחזור לחדר דרך החושים'],['pmr','הרפיית שרירים','לרגיעה כללית, לא ככלי מרכזי לפאניקה']])}};
+const parent={breath:'practice',pmr:'practice',ground:'practice',thought:'practice',exp:'practice',cycle:'practice',safety:'practice',ladder:'practice',body:'practice',move:'practice',attack:'home',done:'home'};
 function go(k){stop();view=k;const h=k=='home';$('#home').hidden=!h;V.hidden=h;V.innerHTML='';if(!h)R[k]();document.querySelectorAll('nav button').forEach(b=>b.dataset.go==(parent[k]||k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 go('home');
