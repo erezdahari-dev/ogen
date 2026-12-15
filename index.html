@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>עוגן</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f6670"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="עוגן"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Rubik;src:url(he.woff2);font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;src:url(la.woff2);font-weight:300 900;unicode-range:U+0000-00FF,U+2000-206F,U+2212}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#cfeeea,#0a272e);--ink:light-dark(#0b3038,#e2f5f1);--sea:light-dark(#0f6670,#134c56);--card:light-dark(#fff,#123840);--line:light-dark(#7fb5b3,#3b6a71);--sun:#ffcb4d;--sunink:#3a2600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:36px;line-height:1.1}h2{font-size:30px;line-height:1.15}h3{font-size:20px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border:0;border-radius:14px;padding:10px 18px;background:var(--sea);color:#fff;font-weight:500}
+button.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}button.sun{background:var(--sun);color:var(--sunink)}button.txt{background:none;color:var(--ink);text-decoration:underline;padding:8px}
+:focus-visible{outline:3px solid #ff7a4d;outline-offset:2px}a{color:inherit}
+input:not([type=range]),textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}input[type=range]{width:100%;height:44px;accent-color:var(--sea)}
+label{display:block;margin-bottom:16px;font-weight:500}.small{font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{height:100%}#home{min-height:100%;display:flex;flex-direction:column;padding-bottom:72px}
+#sky{flex:1 0 450px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px 0;overflow:hidden}
+#sky p{max-width:30ch}
+#sun{width:min(68vw,270px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--sunink);font-size:29px;line-height:1.15;font-weight:700;margin:auto 0 -34px;padding:0 24px 34px;box-shadow:0 0 0 22px #ffcb4d55,0 0 0 48px #ffcb4d2b}
+#water{position:relative;background:var(--sea);color:#fff;padding:46px 20px 28px}
+#water svg{position:absolute;inset:-21px 0 auto;width:100%;height:22px;fill:var(--sea)}
+#water>div{max-width:560px;margin:auto}#water button{flex:1 1 140px;background:#fff;color:#0b3038}
+#v{max-width:600px;margin:auto;padding:26px 18px 110px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;max-width:130px;background:none;color:var(--ink);border-radius:0;padding:8px 2px;min-height:60px;font-size:16px;border-top:4px solid transparent}nav [aria-current=page]{border-color:var(--sun);font-weight:700}
+</style>
+<main>
+<section id="home">
+<div id="sky"><h1>עוגן</h1><p>התקף חרדה מגיע כמו גל: עולה, מגיע לשיא ויורד.</p><button id="sun" data-go="attack">יש לי התקף עכשיו</button></div>
+<div id="water"><svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q25 0 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12V22H0Z"/></svg>
+<div><h3>רגוע עכשיו? זה הזמן להתאמן</h3><div class="row"><button data-go="breath">נשימה, 3 דקות</button><button data-go="pmr">הרפיית שרירים</button></div></div></div>
+</section>
+<section id="v" hidden></section>
+</main>
+<nav aria-label="ניווט"><button data-go="home">בית</button><button data-go="practice">תרגול</button><button data-go="games">הסחות</button><button data-go="log">יומן</button><button data-go="mine">שלי</button></nav>
+<style>
+.ball{width:210px;height:210px;margin:44px auto;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-content:center;text-align:center;font-size:27px;font-weight:700;line-height:1.2;transform:scale(.72);box-shadow:0 0 0 18px #ffcb4d44;transition:transform 4s ease-in-out}
+.ball.in{transform:scale(1.12)}.ball.out{transition-duration:6s}.ball b{font-size:44px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}.tabs button{padding:8px 2px;font-size:16px}
+[aria-pressed=true]{background:var(--sun)!important;color:var(--sunink)!important;border-color:var(--sun)!important}
+.center{text-align:center}.big{font-size:27px;line-height:1.35;font-weight:700}.num{font-size:76px;line-height:1.1;font-weight:700}
+.dots{display:flex;justify-content:center;gap:10px;margin:24px 0}.dots i{width:30px;height:30px;border-radius:50%;border:3px solid var(--sea)}.dots i.on{background:var(--sun)}
+.item{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}.item p:last-child{margin:0}
+.pick{display:block;width:100%;text-align:start;padding:16px;margin-bottom:12px}.pick span{display:block;font-weight:400;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:20px auto}.grid button{aspect-ratio:1;padding:0}
+.bar{display:grid;grid-template-columns:92px 1fr 28px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}.bar i{display:block;height:16px;border-radius:8px;background:var(--sea)}
+.foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+#toast{position:fixed;inset:auto 16px 84px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;min-height:48px}#toast button{background:none;color:inherit;text-decoration:underline}
+</style>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=s=>document.querySelector(s),V=$('#v'),KEY='ogen-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const base={log:[],thoughts:[],phrases:['זה גל. הוא עולה, והוא גם יורד.','הרגשתי את זה בעבר, וזה עבר.','אני לא חייב להילחם בזה. אני יכול לתת לזה לעבור.'],contact:{name:'',phone:''}};
+let S=structuredClone(base),saved=true;
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S={...S,...r}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false;toast('השמירה במכשיר לא זמינה. העתק גיבוי לפני שתסגור.')}};
+let timers=[],start=0,view='home',toastT,draft=null;
+const every=(f,ms)=>timers.push(setInterval(f,ms)),stop=()=>{timers.forEach(clearInterval);timers=[]};
+const rnd=n=>Math.floor(Math.random()*n),pickOne=a=>a[rnd(a.length)];
+const toast=(m,undo)=>{const t=$('#toast');clearTimeout(toastT);t.innerHTML=`<span>${esc(m)}</span>`;if(undo){const b=document.createElement('button');b.textContent='ביטול';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;toastT=setTimeout(()=>t.hidden=true,6000)};
+const pad=n=>String(n).padStart(2,'0'),local=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const when=t=>new Date(t).toLocaleString('he-IL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+
+/* breathing: in 4, out 6 */
+function breathe(el,total){
+ el.innerHTML=`<div class="ball"><span></span><b></b></div><p class="center">שאיפה רכה מהאף, נשיפה ארוכה מהפה. אם הקצב לא נוח או שיש סחרחורת, חזור לנשימה רגילה.</p><p class="center" id="left"></p>`;
+ const b=el.querySelector('.ball');let t=0;
+ const tick=()=>{if(total&&t>=total){stop();el.innerHTML='<p class="center big">סיימת. כל הכבוד שהתאמנת.</p><p class="center"><button data-go="practice">חזרה לתרגולים</button></p>';return}
+  const k=t%10,i=k<4;b.className='ball '+(i?'in':'out');b.firstChild.textContent=i?'לשאוף':'לנשוף';b.lastChild.textContent=i?4-k:10-k;
+  if(total){const r=total-t;el.querySelector('#left').textContent=`נשארו ${Math.floor(r/60)}:${pad(r%60)}`}t++};
+ setTimeout(tick,60);every(tick,1000)}
+
+const senses=[[5,'דברים שאתה רואה'],[4,'דברים שאתה יכול לגעת בהם'],[3,'צלילים שאתה שומע'],[2,'ריחות שאתה מריח או אוהב'],[1,'טעם אחד בפה, או טעם שאתה אוהב']];
+function ground(el){let s=0,n=0;const d=()=>{if(s>4){el.innerHTML='<p class="center big">אתה כאן, עכשיו.</p><p class="center"><button data-x="again">עוד סבב</button></p>';el.querySelector('button').onclick=()=>{s=n=0;d()};return}
+ const[c,t]=senses[s];el.innerHTML=`<div class="center"><div class="num">${c}</div><p class="big">${t}</p><div class="dots">${Array.from({length:c},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><button class="sun" id="found">מצאתי</button> <button class="txt" id="skip">דלג</button></div>`;
+ el.querySelector('#found').onclick=()=>{if(++n>=c){s++;n=0}d()};el.querySelector('#skip').onclick=()=>{s++;n=0;d()}};d()}
+
+/* distractions */
+const G={
+ tile:['הגוון השונה','למצוא ריבוע אחד שצבעו קצת אחר',el=>{let round=0;const d=m=>{const h=rnd(360),o=rnd(16),df=Math.max(7,20-round);el.innerHTML=`<p class="center big">${m||'איזה ריבוע שונה?'}</p><div class="grid">${Array.from({length:16},(_,i)=>`<button aria-label="ריבוע ${i+1}" style="background:hsl(${h} 55% ${i==o?45+df:45}%)"></button>`).join('')}</div>`;
+  el.querySelectorAll('.grid button').forEach((b,i)=>b.onclick=()=>{if(i==o){round++;d('יפה. ועכשיו?')}else el.querySelector('p').textContent='לא זה, תסתכל שוב'})};d()}],
+ seven:['פחות 7','לרדת ממאה בקפיצות של שבע',el=>{let n=100;const d=m=>{const r=n-7,o=[r,r+pickOne([1,2,10]),r-pickOne([1,2,3])].sort(()=>Math.random()-.5);el.innerHTML=`<div class="center"><div class="num" dir="ltr">${n} − 7</div><p>${m||'קח את הזמן'}</p><div class="row" style="justify-content:center">${o.map(x=>`<button class="alt big" style="min-width:88px" data-n="${x}">${x}</button>`).join('')}</div></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(+b.dataset.n==r){n=r<12?100-rnd(6):r;d('נכון, ממשיכים')}else{el.querySelector('p').textContent='עוד ניסיון'}})};d()}],
+ word:['אות ונושא','לחשוב על מילה, בקול או בלב',el=>{const c=['עיר בארץ','מדינה','חיה','מאכל','פרי או ירק','מקצוע','חפץ במטבח','שם של אדם','משהו שיש בים','משהו שיש ברחוב'],d=()=>{el.innerHTML=`<div class="center"><p class="big">${pickOne(c)}</p><p>באות</p><div class="num">${pickOne([...'אבגדחכלמנספקרשת'])}</div><p>אין מילה? פשוט עוברים הלאה.</p><button class="sun">הבא</button></div>`;el.querySelector('button').onclick=d};d()}],
+ task:['משימה קטנה','משהו לעשות עם הידיים והגוף',el=>{const c=['לספור את כל הדברים הכחולים סביבך.','לתאר לעצמך חפץ אחד לפרטים: צבע, מרקם, משקל.','לשטוף ידיים לאט ולשים לב לתחושת המים.','לסדר חמישה חפצים מהקטן לגדול.','ללכת לאט ולספור עשרים צעדים.','לעבור בראש על הדרך מהבית למקום שאתה אוהב, פנייה אחר פנייה.','לשים שיר ולעקוב רק אחרי כלי נגינה אחד.','לשלוח למישהו הודעה קצרה על משהו רגיל לגמרי.','לקרוא לאט את הטקסט הקרוב אליך, ואז מהסוף להתחלה.'];let i=rnd(c.length);const d=()=>{el.innerHTML=`<div class="center"><p class="big" style="margin:34px auto;max-width:20ch">${c[i]}</p><button class="sun">משימה אחרת</button></div>`;el.querySelector('button').onclick=()=>{i=(i+1)%c.length;d()}};d()}]};
+function games(el){el.innerHTML=Object.entries(G).map(([k,g])=>`<button class="alt pick" data-k="${k}">${g[0]}<span>${g[1]}</span></button>`).join('');
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{el.innerHTML='<button class="txt">כל ההסחות</button><div></div>';el.firstChild.onclick=()=>games(el);G[b.dataset.k][2](el.lastChild)})}
+
+const phone=p=>p.replace(/[^\d+*#]/g,'');
+const calls=()=>`${S.contact.phone?`<div class="item"><h3>${esc(S.contact.name||'איש הקשר שלי')}</h3><p><a class="big" dir="ltr" href="tel:${esc(phone(S.contact.phone))}">${esc(S.contact.phone)}</a></p></div>`:'<p><button class="alt" data-go="mine">הוספת אדם קרוב</button></p>'}
+<div class="item"><h3>ער״ן, עזרה ראשונה נפשית</h3><p><a class="big" href="tel:1201">1201</a><br>בכל שעות היממה</p></div>
+<div class="item"><h3>מד״א</h3><p><a class="big" href="tel:101">101</a><br>כאב או לחץ בחזה, עילפון, קושי אמיתי לנשום, חולשה בצד אחד של הגוף, או תחושה שונה מההתקפים המוכרים לך: התקשר, ואל תנסה להכריע לבד אם זו חרדה.</p></div>`;
+
+function attack(){start=Date.now();V.innerHTML=`<h2>צעד אחד בכל פעם</h2><p>אם זה מוכר לך מהתקפים קודמים, זה יעבור. אפשר להישאר במקום.</p><div class="tabs"><button class="alt" data-t="b">נשימה</button><button class="alt" data-t="g">קרקוע</button><button class="alt" data-t="d">הסחה</button><button class="alt" data-t="p">משפטים</button></div><div id="a"></div><div class="foot row"><button class="sun" data-go="done">נרגעתי קצת</button><button class="alt" id="callb">להתקשר</button></div><p class="small" style="margin-top:14px">כאב בחזה, עילפון או תחושה שונה מהרגיל? <a href="tel:101">מד״א 101</a></p>`;
+ const a=$('#a'),show=t=>{stop();V.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));
+ if(t=='b')breathe(a);if(t=='g')ground(a);if(t=='d')games(a);if(t=='c')a.innerHTML=calls();
+ if(t=='p'){let i=0;const P=S.phrases.length?S.phrases:base.phrases,d=()=>{a.innerHTML=`<div class="center"><p class="big" style="margin:44px auto;max-width:18ch;font-size:32px">${esc(P[i])}</p><button class="sun">המשפט הבא</button></div>`;a.querySelector('button').onclick=()=>{i=(i+1)%P.length;d()}};d()}};
+ V.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));$('#callb').onclick=()=>show('c');show('b')}
+
+const H=['נשימה','קרקוע','הסחה','משפטים','שיחה','תנועה','פשוט חיכיתי'];
+function form(e,isNew,fromAttack){draft=e;V.innerHTML=`<h2>${fromAttack?'זה מאחוריך':isNew?'רישום התקף':'עריכה'}</h2><p>${fromAttack?'אפשר לרשום בקצרה, ואפשר גם לא.':''}</p><form id="f"><label>מתי<input id="t" type="datetime-local" required value="${local(new Date(e.t))}"></label><label>עוצמה בשיא: <output id="po">${e.peak}</output><input id="p" type="range" min="0" max="10" value="${e.peak}"></label><label>עוצמה אחר כך: <output id="no">${e.now}</output><input id="n" type="range" min="0" max="10" value="${e.now}"></label><p style="font-weight:500">מה עזר</p><div class="row" style="margin-bottom:18px">${H.map(h=>`<button type="button" class="alt" data-h="${h}" aria-pressed="${e.help.includes(h)}">${h}</button>`).join('')}</div><label>מה קרה לפני (לא חובה)<textarea id="x" rows="3">${esc(e.note)}</textarea></label><div class="row"><button class="sun">שמירה</button><button type="button" class="alt" data-go="${fromAttack?'home':'log'}">בלי לשמור</button></div></form>`;
+ $('#p').oninput=x=>$('#po').value=x.target.value;$('#n').oninput=x=>$('#no').value=x.target.value;
+ V.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true'));
+ $('#f').onsubmit=x=>{x.preventDefault();const r={id:e.id,t:new Date($('#t').value).getTime(),peak:+$('#p').value,now:+$('#n').value,help:[...V.querySelectorAll('[data-h][aria-pressed=true]')].map(b=>b.dataset.h),note:$('#x').value.trim()};S.log=S.log.filter(l=>l.id!=r.id).concat(r).sort((a,b)=>b.t-a.t);save();go('log');if(saved)toast('נשמר')}}
+const fresh=t=>({id:Date.now(),t,peak:7,now:3,help:[],note:''});
+
+function log(){const c=H.map(h=>[h,S.log.filter(l=>l.help.includes(h)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),m=c[0]?.[1];
+ V.innerHTML=`<h2>יומן</h2><p><button id="add">רישום התקף</button></p>${c.length?`<h3>מה עזר לך עד עכשיו</h3>${c.map(([h,n])=>`<div class="bar"><span>${h}</span><i style="width:${n/m*100}%"></i><b>${n}</b></div>`).join('')}<br>`:''}${S.log.length?S.log.map(l=>`<div class="item"><h3>${when(l.t)}</h3><p>עוצמה ${+l.peak} בשיא, ${+l.now} אחר כך${l.help.length?'<br>עזר: '+esc(l.help.join(', ')):''}</p>${l.note?`<p>${esc(l.note)}</p>`:''}<button class="txt" data-e="${+l.id}">עריכה</button><button class="txt" data-d="${+l.id}">מחיקה</button></div>`).join(''):'<p class="item">עוד אין רישומים. אחרי כמה התקפים תראה כאן מה עוזר לך בפועל. מספיק לרשום פעם אחת אחרי התקף, אין צורך לעקוב כל היום.</p>'}`;
+ $('#add').onclick=()=>form(fresh(Date.now()),true);
+ V.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(S.log.find(l=>l.id==b.dataset.e)));
+ V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const old=S.log;S.log=old.filter(l=>l.id!=b.dataset.d);save();log();toast('נמחק',()=>{S.log=old;save();if(view=='log')log()})})}
+
+const M=['כפות הידיים: לקפוץ לאגרוף','הזרועות: לכופף ולמתוח','הכתפיים: להרים לכיוון האוזניים','הפנים: לכווץ מצח ועיניים','הבטן: לכווץ בעדינות','הרגליים: ליישר ולמתוח','כפות הרגליים: לכווץ אצבעות'];
+function pmr(){V.innerHTML='<h2>הרפיית שרירים</h2><p>מכווצים בעדינות 5 שניות ומשחררים 10. על אזור כואב או פצוע מדלגים.</p><div id="a" class="center"></div>';const a=$('#a');let t=0;
+ a.innerHTML='<button class="sun">להתחיל</button>';a.firstChild.onclick=()=>{const d=()=>{const i=Math.floor(t/15),k=t%15;if(i>=M.length){stop();a.innerHTML='<p class="big">סיימת. הישאר עוד רגע עם התחושה.</p><button data-go="practice">חזרה לתרגולים</button>';return}
+ a.innerHTML=`<p class="big" style="margin-top:24px">${M[i]}</p><div class="num">${k<5?5-k:15-k}</div><p class="big">${k<5?'לכווץ':'לשחרר'}</p><p>${i+1} מתוך ${M.length}</p>`;t++};d();every(d,1000)}}
+
+function thought(){const q=[['a','המחשבה המפחידה','למשל: אני עומד להתעלף'],['b','מה תומך בה, ומה לא',''],['c','הסבר אחר לתחושה','למשל: הדופק עולה כשהגוף מגיב ללחץ'],['d','משפט מאוזן יותר','']];
+ V.innerHTML=`<h2>בדיקת מחשבה</h2><p>לרגע רגוע, אחרי התקף או ביום רגיל.</p><form id="f">${q.map(([k,l,p])=>`<label>${l}<textarea id="q${k}" rows="2" placeholder="${p}" ${k=='a'?'required':''}></textarea></label>`).join('')}<label class="row"><input id="keep" type="checkbox" style="width:26px;min-height:26px"> להוסיף את המשפט המאוזן למשפטים שלי</label><button class="sun">שמירה</button></form><br>${S.thoughts.map(x=>`<div class="item"><h3>${esc(x.a)}</h3>${x.b?`<p>${esc(x.b)}</p>`:''}${x.c?`<p>הסבר אחר: ${esc(x.c)}</p>`:''}${x.d?`<p><b>${esc(x.d)}</b></p>`:''}<button class="txt" data-d="${+x.id}">מחיקה</button></div>`).join('')}`;
+ $('#f').onsubmit=e=>{e.preventDefault();const r={id:Date.now()};q.forEach(([k])=>r[k]=$('#q'+k).value.trim());S.thoughts.unshift(r);if($('#keep').checked&&r.d)S.phrases.unshift(r.d);save();thought();if(saved)toast('נשמר')};
+ V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const o=S.thoughts;S.thoughts=o.filter(x=>x.id!=b.dataset.d);save();thought();toast('נמחק',()=>{S.thoughts=o;save();if(view=='thought')thought()})})}
+
+function mine(){V.innerHTML=`<h2>שלי</h2><form id="f"><label>המשפטים שלי, אחד בכל שורה<textarea id="ph" rows="6">${esc(S.phrases.join('\n'))}</textarea></label><label>אדם קרוב<input id="cn" placeholder="שם" value="${esc(S.contact.name)}"></label><label>טלפון<input id="cp" type="tel" dir="ltr" value="${esc(S.contact.phone)}"></label><button class="sun">שמירה</button></form><div class="foot"><h3>למי פונים</h3>${calls()}</div><div class="foot"><h3>גיבוי</h3><p>הרישומים נשמרים רק במכשיר הזה. הסרת האפליקציה או ניקוי נתוני הדפדפן עלולים למחוק אותם.</p><button class="alt" id="cpy">העתקת גיבוי</button><br><br><label>שחזור: הדבק כאן גיבוי<textarea id="imp" rows="3" dir="ltr"></textarea></label><button class="alt" id="res">שחזור</button></div>`;
+ $('#f').onsubmit=e=>{e.preventDefault();S.phrases=$('#ph').value.split('\n').map(x=>x.trim()).filter(Boolean);S.contact={name:$('#cn').value.trim(),phone:$('#cp').value.trim()};save();mine();if(saved)toast('נשמר')};
+ $('#cpy').onclick=async()=>{const j=JSON.stringify(S);try{await navigator.clipboard.writeText(j);toast('הגיבוי הועתק. הדבק אותו במקום פרטי.')}catch(e){$('#imp').value=j;$('#imp').select();toast('סמן והעתק מהתיבה')}};
+ $('#res').onclick=()=>{try{const r=JSON.parse($('#imp').value);if(!Array.isArray(r.log)||!Array.isArray(r.thoughts)||!Array.isArray(r.phrases)||!r.contact||r.log.some(l=>!Array.isArray(l.help)))throw 0;const o=S;S={log:r.log,thoughts:r.thoughts,phrases:r.phrases.map(String),contact:{name:String(r.contact.name||''),phone:String(r.contact.phone||'')}};save();mine();toast('שוחזר',()=>{S=o;save();if(view=='mine')mine()})}catch(e){toast('הטקסט אינו גיבוי תקין')}}}
+
+const R={attack,log,pmr,thought,mine,
+ done:()=>form(fresh(start||Date.now()),true,true),
+ breath(){V.innerHTML='<h2>נשימה</h2><div id="a"></div>';breathe($('#a'),180)},
+ ground(){V.innerHTML='<h2>קרקוע</h2><div id="a"></div>';ground($('#a'))},
+ games(){V.innerHTML='<h2>הסחות</h2><p>לעבור את השיא, בלי ניקוד ובלי לחץ. כשהגל נחלש, אפשר להניח אותן ולהמשיך במה שעשית.</p><div id="a"></div>';games($('#a'))},
+ practice(){V.innerHTML='<h2>תרגול</h2><p>כמה דקות ביום רגוע עושות את הכלים מוכרים יותר ברגע האמת.</p>'+[['breath','נשימה','3 דקות, נשיפה ארוכה מהשאיפה'],['pmr','הרפיית שרירים','כשתי דקות, מהידיים ועד הרגליים'],['ground','קרקוע 5-4-3-2-1','לחזור לחדר דרך החושים'],['thought','בדיקת מחשבה','לבחון מחשבה מפחידה ולנסח אותה מחדש']].map(([k,a,b])=>`<button class="alt pick" data-go="${k}">${a}<span>${b}</span></button>`).join('')}};
+const parent={breath:'practice',pmr:'practice',ground:'practice',thought:'practice',attack:'home',done:'home'};
+function go(k){stop();view=k;const h=k=='home';$('#home').hidden=!h;V.hidden=h;V.innerHTML='';if(!h)R[k]();document.querySelectorAll('nav button').forEach(b=>b.dataset.go==(parent[k]||k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+go('home');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+}</script></body></html>
