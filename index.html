@@ -16,12 +16,22 @@ button.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line
 :focus-visible{outline:3px solid #ff7a4d;outline-offset:2px}a{color:inherit}
 input:not([type=range]),textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}input[type=range]{width:100%;height:44px;accent-color:var(--sea)}
 label{display:block;margin-bottom:16px;font-weight:500}.small{font-size:0.9375rem}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h2:focus{outline:none}::placeholder{color:inherit;opacity:.75}
+[hidden]{display:none!important}
+:root{--c-anx:#1d4f91;--c-life:#2f6b2a;--c-us:#a3412f;--c-games:#5a3f99}
+:root[data-sec=anx]{--bg:light-dark(#e2ebf8,#0c1626);--sea:light-dark(#1d4f91,#2a5ea6);--card:light-dark(#fff,#16243a);--line:light-dark(#5c7fb0,#5b77a3)}
+:root[data-sec=life]{--bg:light-dark(#e6f2dc,#111f0e);--sea:light-dark(#2f6b2a,#3a7a33);--card:light-dark(#fff,#1b2e17);--line:light-dark(#6b9a5f,#5f8a55)}
+:root[data-sec=us]{--bg:light-dark(#fbe6df,#26130f);--sea:light-dark(#a3412f,#b04d3a);--card:light-dark(#fff,#3a1f19);--line:light-dark(#c07a6c,#9a6458)}
+:root[data-sec=games]{--bg:light-dark(#ece6f7,#1a1526);--sea:light-dark(#5a3f99,#6a4fb0);--card:light-dark(#fff,#272038);--line:light-dark(#8a76bd,#7d6aaa)}
+:root[data-sec=desk]{--bg:light-dark(#f1ece2,#1c1915);--sea:light-dark(#6b5530,#7a6239);--card:light-dark(#fff,#2a251e);--line:light-dark(#a8946e,#7d6d52)}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:600px;margin:auto;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top,0px));background:var(--bg)}
+#bar button{background:none;color:var(--ink);min-height:44px;padding:8px 10px}#sec{font-weight:700;text-align:center}
+.hero{background:var(--sea);color:#fff;border-radius:22px;padding:16px 18px 18px;margin-bottom:8px}.hero svg{display:block;width:120px;height:60px;margin-bottom:4px}.hero h2{color:#fff}.hero p{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#water .tiles button{background:var(--c);color:#fff;border:2px solid #ffffff55;text-align:start;padding:14px;border-radius:16px;font-weight:700;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}.tiles span{font-weight:400;font-size:.875rem}.large .tiles{grid-template-columns:1fr}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h2:focus{outline:none}::placeholder{color:inherit;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
 main{height:100%}#home{min-height:100%;display:flex;flex-direction:column;padding-bottom:72px}
-#sky{flex:1 0 450px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px 0;overflow:hidden}
+#sky{flex:1 0 370px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px 0;overflow:hidden}
 #sky p{max-width:30ch}
 #sun{width:min(68vw,270px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--sunink);font-size:1.8125rem;line-height:1.15;font-weight:700;margin:auto 0 -34px;padding:0 24px 34px;box-shadow:0 0 0 22px #ffcb4d55,0 0 0 48px #ffcb4d2b}
 #water{position:relative;background:var(--sea);color:#fff;padding:46px 20px 28px}
@@ -35,11 +45,11 @@ nav button{flex:1;max-width:130px;background:none;color:var(--ink);border-radius
 <section id="home">
 <div id="sky"><h1>עוגן</h1><p>התקף חרדה מגיע כמו גל: עולה, מגיע לשיא ויורד.</p><button id="sun" data-go="attack">יש לי התקף עכשיו</button></div>
 <div id="water"><svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q25 0 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12V22H0Z"/></svg>
-<div><h2 style="font-size:1.25rem">רגע רגוע? זה הזמן להתאמן</h2><div class="row"><button data-go="breath">נשימה, 3 דקות</button><button data-go="practice">כל התרגולים</button></div><div id="ask" hidden style="margin-top:20px"><p>איך לפנות אליך?</p><div class="row"><button data-g="m">לשון זכר</button><button data-g="f">לשון נקבה</button><button data-g="n">ניטרלי</button></div></div></div></div>
+<div><h2 style="font-size:1.25rem">לאן עכשיו?</h2><div class="tiles"><button data-go="anx" style="--c:var(--c-anx)">תרגול חרדה<span>להבין את הפאניקה ולהחליש אותה</span></button><button data-go="life" style="--c:var(--c-life)">לחזור לחיים<span>הנאה, תנועה ומצב רוח</span></button><button data-go="us" style="--c:var(--c-us)">יחד<span>לחזור לחיים כזוג</span></button><button data-go="games" style="--c:var(--c-games)">הסחות<span>לעבור את השיא</span></button></div><div id="ask" hidden style="margin-top:20px"><p>איך לפנות אליך?</p><div class="row"><button data-g="m">לשון זכר</button><button data-g="f">לשון נקבה</button><button data-g="n">ניטרלי</button></div></div></div></div>
 </section>
-<h1 class="sr" id="app" hidden>עוגן</h1><section id="v" hidden></section>
+<header id="bar" hidden><button id="back">→ חזרה</button><span id="sec"></span><button id="homeb" data-go="home">בית</button></header><h1 class="sr" id="app" hidden>עוגן</h1><section id="v" hidden></section>
 </main>
-<nav aria-label="ניווט"><button data-go="home">בית</button><button data-go="practice">תרגול</button><button data-go="games">הסחות</button><button data-go="log">יומן</button><button data-go="mine">שלי</button></nav>
+<nav aria-label="ניווט"><button data-go="home">בית</button><button data-go="anx">חרדה</button><button data-go="life">חיים</button><button data-go="log">יומן</button><button data-go="mine">שלי</button></nav>
 <style>
 .ball{width:210px;height:210px;margin:44px auto;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-content:center;text-align:center;font-size:1.6875rem;font-weight:700;line-height:1.2;transform:scale(.72);box-shadow:0 0 0 18px #ffcb4d44;transition:transform 4s ease-in-out}
 .ball.in{transform:scale(1.12)}.ball.out{transition-duration:6s}.ball b{font-size:2.75rem}
@@ -65,7 +75,7 @@ let S=structuredClone(base),saved=true;
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r){S={...S,g:'m',...r};S.phrases=S.phrases.map(p=>p==OLDP?NEWP:p)}}catch(e){}
 /* Fixed text may hold ‹male|female|neutral›; esc() encodes these marks in anything the person typed. */
 const g=t=>String(t).replace(/‹([^|›]*)\|([^|›]*)\|([^›]*)›/g,(_,m,f,n)=>S.g=='m'?m:S.g=='f'?f:n);
-{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{...d,set(h){d.set.call(this,g(h));if(this===V&&h)queueMicrotask(()=>{const t=V.querySelector('h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}})}})}
+{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{...d,set(h){d.set.call(this,g(h));if(this===V&&h){const t=this.querySelector('h2')?.textContent||'';if(inGo)rootH=t;else sub=t!=rootH}if(this===V&&h)queueMicrotask(()=>{const t=V.querySelector('h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}})}})}
 /* Announces to screen readers, and speaks when the voice is on. */
 const TTS=window.speechSynthesis,heb=()=>TTS?.getVoices().find(v=>/^(he|iw)/i.test(v.lang));TTS?.getVoices();
 const talk=t=>{if(!TTS)return;TTS.cancel();const u=new SpeechSynthesisUtterance(t),v=heb();u.lang='he-IL';if(v)u.voice=v;u.rate=.9;TTS.speak(u)};
@@ -84,7 +94,7 @@ const when=t=>new Date(t).toLocaleString('he-IL',{weekday:'short',day:'numeric',
 function breathe(el,total){
  el.innerHTML=`<div class="ball" aria-hidden="true"><span></span><b></b></div><p class="center">שאיפה רכה מהאף, נשיפה ארוכה מהפה. אם הקצב לא נוח או שיש סחרחורת, ‹חזור|חזרי|אפשר לחזור› לנשימה רגילה.</p><p class="center" id="left"></p>${vbtn()}`;
  const b=el.querySelector('.ball');let t=0;
- const tick=()=>{if(total&&t>=total){stop();el.innerHTML='<p class="center big">‹סיימת. כל הכבוד שהתאמנת|סיימת. כל הכבוד שהתאמנת|התרגול הסתיים. כל הכבוד›.</p><p class="center"><button data-go="practice">חזרה לתרגולים</button></p>';return}
+ const tick=()=>{if(total&&t>=total){stop();el.innerHTML='<p class="center big">‹סיימת. כל הכבוד שהתאמנת|סיימת. כל הכבוד שהתאמנת|התרגול הסתיים. כל הכבוד›.</p><p class="center"><button data-go="anx">חזרה לתרגולים</button></p>';return}
   const k=t%10,i=k<4;b.className='ball '+(i?'in':'out');b.firstChild.textContent=i?'לשאוף':'לנשוף';b.lastChild.textContent=i?4-k:10-k;if(k==0)say('לשאוף');if(k==4)say('לנשוף');
   if(total){const r=total-t;el.querySelector('#left').textContent=`נשארו ${Math.floor(r/60)}:${pad(r%60)}`}t++};
  timers.push(setTimeout(tick,60));every(tick,1000)}
@@ -132,7 +142,7 @@ function log(){const c=H.map(h=>[h,S.log.filter(l=>l.help.includes(h)).length]).
 
 const M=['כפות הידיים: לקפוץ לאגרוף','הזרועות: לכופף ולמתוח','הכתפיים: להרים לכיוון האוזניים','הפנים: לכווץ מצח ועיניים','הבטן: לכווץ בעדינות','הרגליים: ליישר ולמתוח','כפות הרגליים: לכווץ אצבעות'];
 function pmr(){V.innerHTML='<h2>הרפיית שרירים</h2><p>מכווצים בעדינות 5 שניות ומשחררים 10. על אזור כואב או פצוע מדלגים.</p><div id="a" class="center"></div>';const a=$('#a');let t=0;
- a.innerHTML='<button class="sun">להתחיל</button>'+vbtn();a.firstChild.onclick=()=>{const d=()=>{const i=Math.floor(t/15),k=t%15;if(i>=M.length){stop();a.innerHTML='<p class="big">‹סיימת. הישאר|סיימת. הישארי|התרגול הסתיים. אפשר להישאר› עוד רגע עם התחושה.</p><button data-go="practice">חזרה לתרגולים</button>';return}
+ a.innerHTML='<button class="sun">להתחיל</button>'+vbtn();a.firstChild.onclick=()=>{const d=()=>{const i=Math.floor(t/15),k=t%15;if(i>=M.length){stop();a.innerHTML='<p class="big">‹סיימת. הישאר|סיימת. הישארי|התרגול הסתיים. אפשר להישאר› עוד רגע עם התחושה.</p><button data-go="anx">חזרה לתרגולים</button>';return}
  a.innerHTML=`<p class="big" style="margin-top:24px">${M[i]}</p><div class="num">${k<5?5-k:15-k}</div><p class="big">${k<5?'לכווץ':'לשחרר'}</p><p>${i+1} מתוך ${M.length}</p>`;if(k==0)say(M[i]);if(k==5)say('לשחרר');t++};d();every(d,1000)}}
 
 function thought(){const q=[['a','המחשבה המפחידה','למשל: עוד רגע אתעלף'],['b','מה תומך בה, ומה לא',''],['c','הסבר אחר לתחושה','למשל: הדופק עולה כשהגוף מגיב ללחץ'],['d','משפט מאוזן יותר','']];
@@ -184,7 +194,7 @@ function ladder(){const L=[...S.ladder].sort((a,b)=>a.sud-b.sud);
 const BX=[['צעידה מהירה במקום','דופק מהיר וחום',60,'נעליים יציבות ומקום פנוי. קצב שמעלה דופק, לא מאמץ מרבי.'],['סיבוב איטי במקום','סחרחורת קלה',20,'ליד קיר או כיסא יציב, רחוק ממדרגות ומחפצים חדים. בסוף מתיישבים.'],['כיווץ כל הגוף','מתח ורעד',30,'כיווץ בינוני, וממשיכים לנשום.'],['נשימה דרך קשית','תחושת קוצר נשימה',30,'קשית רגילה, האף נשאר חופשי. אפשר להוציא אותה בכל רגע.']];
 const MED=['בעיית לב, או כאבים בחזה שלא נבדקו','אסתמה או מחלת ריאות','אפילפסיה, פרכוסים או עילפונות','לחץ דם נמוך, או גבוה שאינו מאוזן','בעיית צוואר, גב או שיווי משקל','היריון, או ניתוח או פציעה לאחרונה'];
 function body(){
- if(!S.bodyOK){V.innerHTML=`<h2>חשיפה לתחושות הגוף</h2><p>מעוררים בכוונה תחושה לא נעימה, במינון קטן, כדי ללמוד שאפשר לשאת אותה. זה הרכיב הבולט ב-CBT לפאניקה, ועדיף להתחיל אותו עם מטפל.</p><div class="item"><h3>לא מתחילים לבד אם יש</h3><ul>${MED.map(m=>`<li>${m}</li>`).join('')}</ul><p>גם אם ‹אתה לא בטוח|את לא בטוחה|יש ספק›, קודם רופא.</p></div><button class="sun" id="ok" style="width:100%;margin-bottom:12px">דיברתי עם רופא או מטפל, ואין לי אף אחד מאלה</button><button class="alt" data-go="practice" style="width:100%">עוד לא, חזרה לתרגולים</button>`;$('#ok').onclick=()=>{S.bodyOK=Date.now();save();body()};return}
+ if(!S.bodyOK){V.innerHTML=`<h2>חשיפה לתחושות הגוף</h2><p>מעוררים בכוונה תחושה לא נעימה, במינון קטן, כדי ללמוד שאפשר לשאת אותה. זה הרכיב הבולט ב-CBT לפאניקה, ועדיף להתחיל אותו עם מטפל.</p><div class="item"><h3>לא מתחילים לבד אם יש</h3><ul>${MED.map(m=>`<li>${m}</li>`).join('')}</ul><p>גם אם ‹אתה לא בטוח|את לא בטוחה|יש ספק›, קודם רופא.</p></div><button class="sun" id="ok" style="width:100%;margin-bottom:12px">דיברתי עם רופא או מטפל, ואין לי אף אחד מאלה</button><button class="alt" data-go="anx" style="width:100%">עוד לא, חזרה לתרגולים</button>`;$('#ok').onclick=()=>{S.bodyOK=Date.now();save();body()};return}
  V.innerHTML=`<h2>חשיפה לתחושות הגוף</h2><p>ברגע רגוע, לא בזמן התקף. תרגיל אחד ביום מספיק להתחלה.</p>${BX.map((x,i)=>`<button class="alt pick" data-i="${i}">${x[0]}<span>${x[1]}, ${x[2]} שניות</span></button>`).join('')}<button class="txt" id="no">משהו השתנה במצב הבריאותי שלי</button>${S.body.length?`<h3 style="margin-top:20px">מה ראיתי עד עכשיו</h3>${S.body.map(x=>`<div class="item"><h3>${esc(x.n)}</h3><p>${when(num(x.id))}. פחד צפוי ${num(x.p)}, בפועל ${num(x.a)}</p>${x.w?`<p>${esc(x.w)}</p>`:''}${delb(x)}</div>`).join('')}`:''}`;
  del('body','body');$('#no').onclick=()=>{S.bodyOK=0;save();body()};
  V.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=BX[b.dataset.i];V.innerHTML=`<h2>${x[0]}</h2><p>${x[3]}</p><p class="item">עוצרים מיד אם יש כאב, לחץ בחזה, תחושת עילפון או קושי אמיתי לנשום. אם זה לא חולף, מתקשרים ל-<a href="tel:101">101</a>.</p><form id="f">${range('a','כמה פחד אני צופה',5)}<button class="sun">להתחיל, ${x[2]} שניות</button></form>`;ranges();
@@ -253,16 +263,35 @@ const R={together,act,stopped,heart,closeP,mood,attack,log,pmr,thought,mine,exp,
  done:()=>form(fresh(start||Date.now()),true,true),
  breath(){V.innerHTML='<h2>נשימה</h2><div id="a"></div>';breathe($('#a'),180)},
  ground(){V.innerHTML='<h2>קרקוע</h2><div id="a"></div>';ground($('#a'))},
- games(){V.innerHTML='<h2>הסחות</h2><p>לעבור את השיא, בלי ניקוד ובלי לחץ. כשהגל נחלש, אפשר להניח אותן ולהמשיך במה שעשית.</p><div id="a"></div>';games($('#a'))},
- practice(){const g=(t,p,a)=>`<h3 style="margin-top:22px">${t}</h3><p>${p}</p>`+a.map(([k,a,b])=>`<button class="alt pick" data-go="${k}">${a}<span>${b}</span></button>`).join('');
- V.innerHTML='<h2>תרגול</h2>'+g('להתחיל כאן','כלי CBT שלומדים מהם איך הפאניקה עובדת אצלך.',[['cycle','מעגל הפאניקה שלי','מה מדליק את מה, ואיפה זה נשבר'],['exp','ניסוי: מה באמת יקרה?','תחזית מול מציאות'],['thought','בדיקת מחשבה','לבחון מחשבה מפחידה ולנסח אותה מחדש'],['safety','התנהגויות ביטחון','לזהות ולהרפות בהדרגה']])+g('לחזור לחיים','כשהפאניקה מצמצמת את היום, מחזירים לאט את מה שעושה אותו שווה.',[['act','פעילות אחת ביום','ציפייה מול הנאה בפועל'],['stopped','מה הפסקתי לעשות','לחזור לדברים בהדרגה'],['heart','דופק מהיר זה לא סכנה','פחד, מאמץ ועוררות מרגישים דומה'],['closeP','קרבה בלי לחץ','רעיון לשבוע ומשפט לפתוח שיחה'],['mood','מבט שבועי','שתי שאלות על מצב הרוח'],['together','יחד','לחזור לחיים כזוג']])+g('צעד קדימה','חשיפה הדרגתית. עדיף עם ליווי של מטפל.',[['ladder','סולם החשיפה','לחזור למקומות שנמנעים מהם'],['body','חשיפה לתחושות הגוף','נפתח אחרי בדיקת בטיחות']])+g('שגרה','כלים פשוטים לימים רגילים.',[['move','תנועה השבוע','יעד קטן, בלי רצפים'],['breath','נשימה','3 דקות, נשיפה ארוכה מהשאיפה'],['ground','קרקוע 5-4-3-2-1','לחזור לחדר דרך החושים'],['pmr','הרפיית שרירים','לרגיעה כללית, לא ככלי מרכזי לפאניקה']])}};
-const parent={breath:'practice',pmr:'practice',ground:'practice',thought:'practice',exp:'practice',cycle:'practice',safety:'practice',ladder:'practice',body:'practice',move:'practice',act:'practice',stopped:'practice',heart:'practice',closeP:'practice',mood:'practice',together:'practice',attack:'home',done:'home'};
-function go(k){stop();view=k;const h=k=='home';$('#home').hidden=!h;V.hidden=$('#app').hidden=h;V.innerHTML='';if(!h)R[k]();document.querySelectorAll('nav button').forEach(b=>b.dataset.go==(parent[k]||k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+ games(){V.innerHTML='<div class="hero">'+SV.games+'<h2>הסחות</h2><p>לעבור את השיא, בלי ניקוד ובלי לחץ. כשהגל נחלש, אפשר להניח אותן ולהמשיך במה שעשית.</p></div><div id="a"></div>';games($('#a'))},
+ anx:()=>hub('תרגול חרדה','כלי CBT לפאניקה: להבין איך היא עובדת, ולהחליש אותה צעד אחר צעד.','anx',[['להבין','',[['cycle','מעגל הפאניקה שלי','מה מדליק את מה, ואיפה זה נשבר'],['exp','ניסוי: מה באמת יקרה?','תחזית מול מציאות'],['thought','בדיקת מחשבה','לבחון מחשבה מפחידה ולנסח אותה מחדש'],['safety','התנהגויות ביטחון','לזהות ולהרפות בהדרגה']]],['לחשוף','חשיפה הדרגתית. עדיף עם ליווי של מטפל.',[['ladder','סולם החשיפה','לחזור למקומות שנמנעים מהם'],['body','חשיפה לתחושות הגוף','נפתח אחרי בדיקת בטיחות']]],['להירגע','',[['breath','נשימה','3 דקות, נשיפה ארוכה מהשאיפה'],['ground','קרקוע 5-4-3-2-1','לחזור לחדר דרך החושים'],['pmr','הרפיית שרירים','לרגיעה כללית, לא ככלי מרכזי לפאניקה']]]]),
+ life:()=>hub('לחזור לחיים','כשהפאניקה מצמצמת את היום, מחזירים לאט את מה שעושה אותו שווה.','life',[['כל יום','',[['act','פעילות אחת ביום','ציפייה מול הנאה בפועל'],['move','תנועה השבוע','יעד קטן, בלי רצפים']]],['להרחיב','',[['stopped','מה הפסקתי לעשות','לחזור לדברים בהדרגה'],['heart','דופק מהיר זה לא סכנה','פחד, מאמץ ועוררות מרגישים דומה']]],['לשים לב','',[['mood','מבט שבועי','שתי שאלות על מצב הרוח'],['us','יחד','לחזור לחיים כזוג']]]]),
+ us:()=>hub('יחד','לחזור לחיים כזוג. שניכם שותפים, ואף אחד לא אחראי לשמח את השני.','us',[['','',[['together','חוזרים לחיים ביחד','מה הפסקנו, משהו חדש, רגע טוב'],['closeP','קרבה בלי לחץ','רעיון לשבוע ומשפט לפתוח שיחה']]]]),
+ practice:()=>R.anx()};
+const parent={cycle:'anx',exp:'anx',thought:'anx',safety:'anx',ladder:'anx',body:'anx',breath:'anx',ground:'anx',pmr:'anx',act:'life',stopped:'life',heart:'life',move:'life',mood:'life',together:'us',closeP:'us'};
+const SV={anx:'<svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="92" cy="18" r="10" fill="#ffcb4d"/><path d="M0 40Q15 28 30 40T60 40T90 40T120 40V60H0Z" fill="#fff" opacity=".3"/><path d="M0 48Q15 38 30 48T60 48T90 48T120 48V60H0Z" fill="#fff" opacity=".55"/></svg>',
+ life:'<svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="24" cy="16" r="8" fill="#ffcb4d"/><rect y="50" width="120" height="10" rx="3" fill="#fff" opacity=".3"/><path d="M60 50V26" stroke="#fff" stroke-width="3"/><path d="M60 36C48 36 41 28 41 19 53 19 60 26 60 36Z" fill="#cde9b8"/><path d="M60 29C60 18 68 10 81 10 81 21 72 29 60 29Z" fill="#fff"/></svg>',
+ us:'<svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="48" cy="32" r="21" fill="#fff" opacity=".55"/><circle cx="72" cy="32" r="21" fill="#ffcb4d" opacity=".85"/></svg>',
+ games:'<svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="28" cy="32" r="14" fill="#ffcb4d"/><rect x="50" y="18" width="27" height="27" rx="5" fill="#fff" opacity=".75"/><path d="M98 15L112 45H84Z" fill="#fff" opacity=".45"/></svg>'};
+function hub(t,p,k,G){V.innerHTML=`<div class="hero">${SV[k]}<h2>${t}</h2><p>${p}</p></div>`+G.map(([h,d,a])=>(h?`<h3 style="margin-top:22px">${h}</h3>`:'<div style="height:12px"></div>')+(d?`<p>${d}</p>`:'')+a.map(([k,a,b])=>`<button class="alt pick" data-go="${k}">${a}<span>${b}</span></button>`).join('')).join('')}
+const SEC={attack:'calm',done:'calm',anx:'anx',practice:'anx',cycle:'anx',exp:'anx',thought:'anx',safety:'anx',ladder:'anx',body:'anx',breath:'anx',ground:'anx',pmr:'anx',life:'life',act:'life',stopped:'life',heart:'life',move:'life',mood:'life',us:'us',together:'us',closeP:'us',games:'games',log:'desk',mine:'desk'};
+const SN={calm:'התקף',anx:'חרדה',life:'לחזור לחיים',us:'יחד',games:'הסחות',desk:''};
+let inGo=false,rootH='',sub=false,depth=0,pushing=false;
+/* Routes live in the hash so the phone's back gesture works; "back" first closes an inner screen, then goes to the previous page. */
+function go(k,fromHash){if(k!='home'&&!R[k])k='home';const rep=view=='done';stop();view=k;const h=k=='home',sc=h?'home':SEC[k]||'desk';
+ document.documentElement.dataset.sec=sc;$('#home').hidden=!h;V.hidden=$('#app').hidden=$('#bar').hidden=h;$('#sec').textContent=SN[sc]||'';
+ inGo=true;V.innerHTML='';if(!h)R[k]();inGo=false;sub=false;
+ const nv=h||sc=='calm'||sc=='games'?'home':sc=='us'?'life':sc=='desk'?k:sc;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.go==nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(!fromHash&&location.hash.slice(1)!=k){if(rep)history.replaceState(null,'','#'+k);else{pushing=true;depth++;location.hash=k}}
+ scrollTo(0,0)}
+addEventListener('hashchange',()=>{if(pushing){pushing=false;return}depth=Math.max(0,depth-1);const k=location.hash.slice(1)||'home';if(k!=view)go(k,true)});
+$('#back').onclick=()=>{if(sub){stop();R[view]();sub=false;scrollTo(0,0)}else if(depth>0)history.back();else go(parent[view]||'home')};
 document.addEventListener('click',e=>{const w=e.target.closest('[data-voice]');if(w){S.voice=!S.voice;save();document.querySelectorAll('[data-voice]').forEach(b=>b.setAttribute('aria-pressed',S.voice));if(S.voice){talk('ההקראה פועלת');if(TTS&&TTS.getVoices().length&&!heb())toast('לא נמצא קול בעברית במכשיר. אפשר להוסיף אותו בהגדרות הטלפון.');if(!TTS)toast('הדפדפן הזה לא תומך בהקראה.')}else TTS?.cancel()}
 const q=e.target.closest('[data-g]');if(q){S.g=q.dataset.g;save();ask();if(view=='mine')mine()}
 const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 function ask(){$('#ask').hidden=!!S.g}ask();
-go('home');
+{const k=location.hash.slice(1);go(R[k]&&k!='done'?k:'home',true)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
